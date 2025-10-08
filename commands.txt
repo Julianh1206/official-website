@@ -1,0 +1,108 @@
+------ Comandos de consola ------
+pwd --> para ver la ubicación actual
+ls --> para listar los archivos y carpetas en el directorio actual con sus respectivas extensiones
+cd <nombre_de_la_carpeta> --> para entrar en una carpeta
+mkdir <NombreDeLaCarpeta> -- > para crear una nueva carpeta
+code . --> para abrir Visual Studio Code en la ubicación actual
+
+------- Comandos de Git -------
+git --help --> para ver la documentación de ayuda de Git de todos los comandos disponibles
+git --version --> para ver la versión de Git instalada
+git init <nombre_del_proyecto> --> para crear un nuevo repositorio de Git
+git config --global init.defaultBranch main --> para establecer la rama principal por defecto como "main"
+    ## --global me permite que esta configuración se aplique a todos los repositorios en mi máquina
+git config --list --> para listar todas las configuraciones globales de Git
+
+git branch -m main --> para renombrar la rama actual a "main"
+git branch --list --> para listar todas las ramas en el repositorio
+git checkout -b <nombre_de_la_rama> --> para crear y cambiar a una nueva rama especificada
+git checkout <nombre_de_la_rama> --> para cambiar a una rama existente
+git switch <nombre_de_la_rama> --> para cambiar a una rama existente (alternativa a checkout)
+
+git merge <nombre_de_la_rama que voy a fusionar con la principal> --> para fusionar una rama actual en la rama main
+git branch -D <nombre_de_la_rama> --> para eliminar una rama localmente, para no confundirnos con otra rama
+git remote -v --> para ver los repositorios remotos asociados al proyecto
+git push origin --delete nombre_rama --> para eliminar una rama en el repositorio remoto
+git branch        # ramas locales
+git branch -r     # ramas remotas
+
+
+git status --> para comprobar que el repositorio está correctamente inicializado
+    ## también sirve para identificar los archivos que no se han agregado al área de preparación
+    ## y si hay commits hechos o no
+git clone <url_del_repositorio> --> para clonar un repositorio existente
+git add <nombre_del_archivo> --> para agregar un archivo al área de preparación
+    ## para agregar todos los archivos en el directorio actual sería "git add ."
+git commit -m "<comentario del commit>" --> para confirmar los cambios en el repositorio
+git pull --> para obtener los cambios del repositorio en GitHub
+git push --> para enviar los cambios al repositorio en GitHub
+## recordar que hay una zona de stage donde se preparan los cambios antes de hacer un commit
+git rm --cached <nombre_del_archivo> --> para eliminar un archivo del área de preparación sin eliminarlo del sistema de archivos
+git rm <nombre_del_archivo> --> para eliminar un archivo del área de preparación y del sistema de archivos
+## Git también genera Logs de los commits realizados
+git log --> para ver el historial de commits
+git config --global --add safe.directory C:/Users/SIE/semillero-web --> para marcar la carpeta como segura
+
+
+
+git reset --> regresarse al último commit, eliminando los cambios en el historial como si nunca hubieran ocurrido, 
+              también sirve para inspeccionar y explorar el historial de commits 
+git reset --hard --> para regresar al último commit, eliminando los cambios en el historial y en el área de stage
+git revert <id_del_commit> --> crea un nuevo commit que "revierte" los cambios realizados por un commit especifico
+            ## LO ANTERIOR FUNCIONA PARA LA ZONA DE STAGE
+
+IMPORTANTE: 
+git reset: Este comando devuelve a un commit anterior, eliminando los cambios en el historial como si nunca hubieran ocurrido.
+            Permite deshacer cambios y mover el puntero HEAD a un commit específico. Hay tres modos principales:
+git reset --soft: Mueve HEAD al commit especificado, pero mantiene los cambios en el área de preparación.
+git reset --mixed: (Por defecto) Mueve HEAD y deshace los cambios en el área de preparación, pero mantiene los cambios en el directorio de trabajo.
+git reset --hard: Mueve HEAD y descarta todos los cambios, tanto en el área de preparación como en el directorio de trabajo.
+git revert: Crea un nuevo commit que deshace los cambios de un commit específico. Es útil para deshacer cambios de forma segura en repositorios compartidos.
+
+## parámetros importantes de git reset
+--soft --> mantiene los cambios en el área de stage
+--mixed --> mantiene los cambios en el directorio de trabajo pero elimina del área de stage
+--hard --> elimina los cambios del área de stage y del directorio de trabajo
+ 
+
+########################################################################################################
+
+# --- Limpieza de claves incorrectas/duplicadas ---
+# 1 user.main fuera
+git config --global --unset-all user.main 2>$null
+
+# 2 Reescribir user.name y user.email (ajusta si quieres)
+git config --global user.name  "Julian Saavedra"
+git config --global user.email "jsaavedrae@unal.edu.co"
+
+# 3 Dejar init.defaultbranch en 'main'
+git config --global init.defaultbranch main
+
+# 4 Reescribir bloque de LFS (limpia y deja uno solo)
+git config --global --unset-all filter.lfs.clean   2>$null
+git config --global --unset-all filter.lfs.smudge  2>$null
+git config --global --unset-all filter.lfs.process 2>$null
+git config --global --unset-all filter.lfs.required 2>$null
+
+git config --global filter.lfs.clean    "git-lfs clean -- %f"
+git config --global filter.lfs.smudge   "git-lfs smudge -- %f"
+git config --global filter.lfs.process  "git-lfs filter-process"
+git config --global filter.lfs.required true
+
+# 5 (Opcional) Quitar safe.directory si ya no lo necesitas
+#    Comenta estas dos líneas si quieres mantenerlos.
+git config --global --unset-all safe.directory 2>$null
+
+# 6 Mantener/asegurar otras opciones útiles (ajusta según prefieras)
+git config --global diff.astextplain.textconv astextplain
+git config --global http.sslbackend openssl
+git config --global http.sslcainfo "C:/Program Files/Git/mingw64/etc/ssl/certs/ca-bundle.crt"
+git config --global core.autocrlf true
+git config --global core.fscache  true
+git config --global core.symlinks false
+git config --global pull.rebase   false
+git config --global credential.helper manager
+git config --global credential."https://dev.azure.com".usehttppath true
+
+Write-Host "`nConfiguración global depurada. Vista final:" -ForegroundColor Cyan
+git config --global --list --show-origin
