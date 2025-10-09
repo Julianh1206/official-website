@@ -1,11 +1,11 @@
 semillero-web/
-├─ .vscode/
-│  ├─extensions.json
-│  └─settings.json
-├─ config/nginx
+├─ .vscode/ ##--> Julián
+│  ├─extensions.json ##--> Julián
+│  └─settings.json ##--> Julián
+├─ config/nginx ##--> Julián 
 │  └─nginx.conf
 ├─ public/
-│  ├─images/
+│  ├─images/ ## --> Dhana/Mailyn (Diseño & UX)
 │  │  ├─avatar-sm.png
 │  │  ├─avatar.png
 │  │  ├─banner.png
@@ -18,20 +18,20 @@ semillero-web/
 │  │  ├─service-1.png
 │  │  ├─service-2.png
 │  │  └─service-3.png
-│  ├─.htaccess
-│  └─robots.txt
-│─ scripts/  
+│  ├─.htaccess ## --> Kevin/Leo (Frontend Layout)
+│  └─robots.txt ## --> Kevin/Leo (Frontend Layout)
+│─ scripts/  ##--> (1) Julián - Daniel/Andrés (Frontend Interactividad)
 │  ├─jsonGenerator.js
-│  └─removeDarkmode.js
+│  └─removeDarkmode.js 
 ├─ src/
 │  ├─ config/
 │  │  ├─config.json
-│  │  ├─menu.json
-│  │  ├─social.json
-│  │  └─theme.json
+│  │  ├─menu.json ## --> Dhana/Mailyn
+│  │  ├─social.json ## --> Dhana/Mailyn
+│  │  └─theme.json ## --> Dhana/Mailyn 
 │  ├─ content/       # MD/MDX por tipo (proyectos, posts)
 │  │  ├─ about/   # Colecciones de contenido de Astro
-|  │  │  └─-index.md
+│  │  │  └─-index.md
 │  │  ├─ authors/  # *.mdx
 |  │  │  ├─-index.md
 |  │  │  ├─john-doe.md
@@ -47,39 +47,39 @@ semillero-web/
 |  │  │  └─-index.md
 │  │  ├─ homepage
 |  │  │  └─-index.md
-│  │  ├─ pages/
+│  │  ├─ pages/ 
 |  │  │  ├─elements.mdx  
 |  │  │  └─privacy-policy.md
 │  │  └─ sections/
 |  │  │  ├─call-to-action.md   
 |  │  │  └─testimonial.md
 │  ├─ hooks/
-|  │  └─useTheme.ts   # React/astro (Navbar, Card, Footer, Tabs, etc.)
+|  │  └─useTheme.ts   # React/astro (Navbar, Card, Footer, Tabs, etc.) ## --> Daniel/Andrés (Frontend Interactividad)
 │  ├─ layouts/ 
 │  │  ├─ components/ 
-|  │  │  ├─AuthorCard.astro
-|  │  │  ├─BlogCard.astro
-|  │  │  ├─Breadcrumbs.astro
-|  │  │  ├─ImageMod.astro
-|  │  │  ├─Logo.astro
-|  │  │  ├─Pagination.astro
-|  │  │  ├─Share.astro
-|  │  │  ├─Social.astro
-|  │  │  ├─ThemeSwitcher.astro
-|  │  │  └─TwSizeIndicator.astro
-│  │  ├─ helpers/ 
+|  │  │  ├─AuthorCard.astro ## --> Kevin/Leo (Frontend Layout)
+|  │  │  ├─BlogCard.astro ## --> Kevin/Leo (Frontend Layout)
+|  │  │  ├─Breadcrumbs.astro ## --> Kevin/Leo (Frontend Layout)
+|  │  │  ├─ImageMod.astro ## --> Dhana/Mailyn 
+|  │  │  ├─Logo.astro ## --> Dhana/Mailyn
+|  │  │  ├─Pagination.astro ## --> Kevin/Leo (Frontend Layout)
+|  │  │  ├─Share.astro ## --> Kevin/Leo (Frontend Layout)
+|  │  │  ├─Social.astro ## --> Dhana/Mailyn
+|  │  │  ├─ThemeSwitcher.astro ## --> Dhana/Mailyn
+|  │  │  └─TwSizeIndicator.astro ## --> Dhana/Mailyn (Diseño & UX)
+│  │  ├─ helpers/ ## --> Daniel/Andrés (Frontend Interactividad)
 |  │  │  ├─Disqus.tsx
 |  │  │  ├─DynamicIcon.tsx
 |  │  │  ├─SearchModal.tsx
 |  │  │  └─SearchResult.tsx
-│  │  ├─ partials/ 
+│  │  ├─ partials/ ## --> Dhana/Mailyn (Diseño & UX) - Daniel/Andrés (Frontend Interactividad)
 |  │  │  ├─CallToAction.astro
 |  │  │  ├─Footer.astro
 |  │  │  ├─Header.astro
 |  │  │  ├─PageHeader.astro
 |  │  │  ├─PostSidebar.astro
 |  │  │  └─Testimonial.astro
-│  │  ├─ shortcodes/ 
+│  │  ├─ shortcodes/ ## --> Daniel/Andrés (Frontend Interactividad)
 |  │  │  ├─Accordion.tsx
 |  │  │  ├─Button.tsx
 |  │  │  ├─Notice.tsx
@@ -87,10 +87,10 @@ semillero-web/
 |  │  │  ├─Tabs.tsx
 |  │  │  ├─Video.tsx
 |  │  │  └─Youtube.tsx
-│  │  ├─Base.astro
-│  │  └─PostSingle.astro
+│  │  ├─Base.astro ## --> Kevin/Leo (Frontend Layout) - Dhana/Mailyn (Diseño & UX)
+│  │  └─PostSingle.astro ## --> Kevin/Leo (Frontend Layout)
 │  ├─ lib/   
-│  │  ├─ utils/ 
+│  │  ├─ utils/ ## --> (1) Daniel/Andrés (Frontend Interactividad) - (2) Kevin/Leo (Frontend Layout) 
 |  │  │  ├─bgImageMod.ts
 |  │  │  ├─dateFormat.ts
 |  │  │  ├─readingTime.ts
@@ -98,9 +98,9 @@ semillero-web/
 |  │  │  ├─sortFunctions.ts
 |  │  │  ├─taxonomyFilter.ts
 |  │  │  └─textConverter.ts
-│  │  ├─contentParser.astro
-│  │  └─taxonomyParser.astro     
-│  ├─ pages/ 
+│  │  ├─contentParser.astro ## --> Kevin/Leo (Frontend Layout)
+│  │  └─taxonomyParser.astro ## --> Kevin/Leo (Frontend Layout)
+│  ├─ pages/ ## --> Kevin/Leo (Frontend Layout)
 │  │  ├─ authors/
 |  │  │  ├─[single].astro
 |  │  │  └─index.astro
@@ -120,30 +120,30 @@ semillero-web/
 │  │  ├─about.astro 
 │  │  ├─contact.astro
 │  │  └─index.astro    
-│  ├─ styles/  
+│  ├─ styles/  ## --> Dhana/Mailyn
 │  │  ├─base.css 
 │  │  ├─buttons.css 
-│  │  ├─components.css
+│  │  ├─components.css 
 │  │  ├─main.css 
 │  │  ├─navigation.css 
 │  │  ├─safe.css 
 │  │  ├─search.css 
-│  │  └─utilities.css    
-│  ├─ tailwind-plugin/ 
+│  │  └─utilities.css   
+│  ├─ tailwind-plugin/ ## --> Dhana/Mailyn
 │  │  ├─tw-bs-grid.js 
 │  │  └─tw-theme.js  
 │  ├─ types/ 
 │  │  └─index.d.ts           # index.astro, proyectos.astro, equipo.astro, contacto.astro
 │  └─ content.config.ts  
-├─ .dockerignore
-├─ .editorconfig
-├─ .gitignore
-├─ .markdownlint.json
-├─ .prettierrc
-├─ Dockerfile
+├─ .dockerignore ##--> Julián
+├─ .editorconfig ##--> Julián
+├─ .gitignore ##--> Julián
+├─ .markdownlint.json ##--> Julián
+├─ .prettierrc ##--> Julián
+├─ Dockerfile ##--> Julián
 ├─ LICENSE
-├─ astro.config.mjs
-├─ netlify.toml
-├─ package.json
-├─ readme.md
-└─ tsconfig.json
+├─ astro.config.mjs ## --> Julián
+├─ netlify.toml ## --> Julián
+├─ package.json ## --> Julián
+├─ readme.md ## --> Julián
+└─ tsconfig.json ## --> Julián
